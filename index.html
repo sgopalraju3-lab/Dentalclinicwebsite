@@ -125,7 +125,7 @@
     .card p { font-size: 16px; line-height: 26px; }
 
     /* Dentists */
-    .dentists { display: flex; gap: 32px; justify-content: center; }
+    .dentists { display: flex; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}
     .dentist-card {
       background: var(--white); border-radius: 24px; overflow: hidden; flex: 1 1 0;
       min-width: 0; box-shadow: 0 10px 30px -10px rgba(19,42,46,.08);
@@ -239,7 +239,7 @@
     }
     @media (max-width: 800px) {
       .hero-grid, .booking-grid { grid-template-columns: 1fr; }
-      .dentists, .reviews-grid { flex-direction: column; }
+      .dentists {grid-template-columns: 1fr;}
       .section { padding: 56px 20px; }
       .container { padding: 0 8px; }
       .section-head h2, .booking-left h2 { font-size: 30px; line-height: 38px; }
