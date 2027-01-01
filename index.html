@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linden Grove Dental | Dental care that actually feels good</title>
+  <title>Linden Grove Dental | Tandzorg waar je je echt op je gemak voelt</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -17,6 +17,7 @@
       --line: #dce4e3;
       --field-line: #cbd5e1;
       --white: #ffffff;
+      --footer-bg: #132a2e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,6 +43,43 @@
     .bg-sage { background: var(--sage); }
     .bg-white { background: var(--white); }
 
+    /* Top Navigation */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 14px 32px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px; font-weight: 600; color: var(--ink);
+      text-decoration: none; white-space: nowrap;
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 28px;
+      font-size: 14px; font-weight: 600; color: var(--body);
+    }
+    .nav-links a { text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--teal); }
+    .nav-actions { display: flex; align-items: center; gap: 16px; }
+    .lang-switch {
+      display: inline-flex; align-items: center;
+      background: var(--white); border: 1px solid var(--line);
+      border-radius: 9999px; padding: 3px;
+    }
+    .lang-btn {
+      border: 0; background: transparent; cursor: pointer;
+      padding: 5px 12px; border-radius: 9999px;
+      font: 700 13px/16px 'Plus Jakarta Sans', sans-serif;
+      color: var(--body); transition: background .2s, color .2s;
+    }
+    .lang-btn.active { background: var(--teal); color: var(--white); }
+    .nav-cta { padding: 10px 20px; font-size: 14px; }
+
     /* Buttons */
     .btn {
       display: inline-flex; align-items: center; justify-content: center;
@@ -62,7 +100,11 @@
       gap: 48px; align-items: center;
     }
     .hero-left { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 24px; }
-    .hero-right { grid-column: 7 / span 6; position: relative; }
+    .hero-right {
+      grid-column: 7 / span 6; position: relative;
+      border-radius: 24px; overflow: hidden;
+      box-shadow: 0 20px 45px -20px rgba(19, 42, 46, 0.22);
+    }
     .hero h1 { font-size: 52px; line-height: 60px; letter-spacing: -0.5px; }
     .hero-sub { font-size: 18px; line-height: 28px; max-width: 856px; }
     .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; padding-top: 4px; }
@@ -78,22 +120,9 @@
       position: relative; overflow: hidden;
       background: linear-gradient(135deg, #cfe4e1 0%, #b9d6d2 45%, #e8efe9 100%);
     }
-    .photo::after {
-      content: attr(data-label);
-      position: absolute; inset: 0; display: flex; align-items: flex-end;
-      padding: 16px; font-size: 13px; color: rgba(30,41,59,.55);
-      background: linear-gradient(to top, rgba(255,255,255,.55), transparent 60%);
-    }
     .hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top; /* keeps faces/heads from getting clipped */
-}
-
-.hero-photo::after {
-  content: none;
-}
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+    }
     .rating-pill {
       position: absolute; left: 24px; bottom: 24px;
       display: flex; align-items: center; gap: 8px;
@@ -125,21 +154,15 @@
     .card p { font-size: 16px; line-height: 26px; }
 
     /* Dentists */
-    .dentists { display: flex; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;}
+    .dentists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
     .dentist-card {
       background: var(--white); border-radius: 24px; overflow: hidden;
       box-shadow: 0 10px 30px -10px rgba(19,42,46,.08);
     }
-    .dentist-photo { 
-      height: auto;
-      aspect-ratio: 3 / 4;
-                   }
+    .dentist-photo { aspect-ratio: 3 / 4; }
     .dentist-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center top;
-}
+      width: 100%; height: 100%; object-fit: cover; object-position: center top;
+    }
     .dentist-body { padding: 32px; display: flex; flex-direction: column; gap: 16px; }
     .dentist-head { display: flex; flex-direction: column; gap: 4px; }
     .dentist-head h3 { font-size: 24px; line-height: 32px; }
@@ -206,7 +229,6 @@
       border-radius: 16px; padding: 33px; display: flex; flex-direction: column; gap: 24px;
     }
     .review .stars { display: flex; gap: 4px; }
-    .review .stars .star { width: 18px; height: 18px; }
     .review blockquote { font-size: 16px; line-height: 26px; color: var(--ink); flex: 1; }
     .review footer {
       border-top: 1px solid var(--line); padding-top: 12px;
@@ -228,31 +250,53 @@
     details[open] summary .chev { transform: rotate(180deg); }
     details p { margin-top: 16px; font-size: 16px; line-height: 26px; }
 
+    /* Footer */
+    .site-footer {
+      background: var(--footer-bg); color: #cbd5e1; padding: 64px 40px 32px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px;
+      padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,.12);
+    }
+    .footer-brand { font-family: 'Fraunces', Georgia, serif; font-size: 22px; color: var(--white); margin-bottom: 12px; }
+    .footer-col h4 { font: 600 14px/20px 'Plus Jakarta Sans', sans-serif; color: var(--white); margin-bottom: 14px; text-transform: uppercase; letter-spacing: .04em; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+    .footer-col a { text-decoration: none; color: #cbd5e1; }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      font-size: 13px; color: #94a3b8;
+    }
+    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; }
+    .footer-legal a { text-decoration: none; }
+    .footer-legal a:hover { color: var(--white); }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .section { padding: 72px 32px; }
       .hero h1 { font-size: 44px; line-height: 52px; }
       .hero-left, .hero-right, .booking-left, .booking-card { grid-column: 1 / -1; }
-      .booking-card { grid-column: 1 / -1; }
       .treatment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 800px) {
-      .hero-grid, .booking-grid { grid-template-columns: 1fr; }
-      .dentists { display: grid; grid-template-columns: 1fr; flex-direction: column;}
+      .nav-links { display: none; }
+      .nav-inner { padding: 12px 20px; }
+      .hero-grid, .booking-grid, .dentists { grid-template-columns: 1fr; }
+      .reviews-grid { flex-direction: column; }
       .section { padding: 56px 20px; }
       .container { padding: 0 8px; }
       .section-head h2, .booking-left h2 { font-size: 30px; line-height: 38px; }
       .hero h1 { font-size: 36px; line-height: 44px; }
-      .hero-photo { height: 480px;
-  width: 100%;
-  border-radius: 24px;
-  box-shadow: 0 20px 45px -20px rgba(19, 42, 46, 0.22); }
+      .hero-photo { height: 420px; width: 100%; }
       .treatment-grid { grid-template-columns: 1fr; }
       .booking-card { padding: 28px; }
+      .site-footer { padding: 48px 20px 28px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 28px; }
     }
     @media (max-width: 480px) {
-      .field-grid { grid-template-columns: 1fr; }
-      .trust-list { grid-template-columns: 1fr; }
+      .nav-cta { display: none; }
+      .field-grid, .trust-list { grid-template-columns: 1fr; }
       .btn-outline { width: 100%; }
       .faq-section { padding-left: 16px; padding-right: 16px; }
     }
@@ -260,41 +304,60 @@
 </head>
 <body>
 
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="nav-inner">
+      <a href="#" class="brand">Linden Grove Dental</a>
+      <nav class="nav-links" aria-label="Hoofdnavigatie">
+        <a href="#treatments" data-i18n="nav.treatments">Behandelingen</a>
+        <a href="#team" data-i18n="nav.team">Over ons</a>
+        <a href="#reviews" data-i18n="nav.reviews">Ervaringen</a>
+        <a href="#faq" data-i18n="nav.faq">Veelgestelde vragen</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Taalkeuze / Language switcher">
+          <button type="button" class="lang-btn active" data-lang="nl" aria-pressed="true">NL</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="#booking" class="btn btn-primary nav-cta" data-i18n="nav.cta">Afspraak maken</a>
+      </div>
+    </div>
+  </header>
+
   <!-- Section 1: Hero -->
   <section class="section bg-cream" aria-labelledby="hero-title">
     <div class="container">
       <div class="hero-grid hero">
         <div class="hero-left">
-          <h1 id="hero-title" class="serif">Dental care that<br />actually feels good.</h1>
-          <p class="hero-sub">No rushed appointments, no confusing jargon, and no judgment—even if it’s been a few years since your last check-up. Just gentle, modern dentistry designed to keep your smile healthy for life.</p>
+          <h1 id="hero-title" class="serif" data-i18n-html="hero.title">Tandzorg waar je je<br />echt op je gemak voelt.</h1>
+          <p class="hero-sub" data-i18n="hero.sub">Geen gehaaste afspraken, geen ingewikkeld vakjargon en geen oordeel—ook niet als je laatste controle al een paar jaar geleden is. Gewoon zachte, moderne tandheelkunde voor een gezonde glimlach, je hele leven lang.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#booking">Book Your Visit</a>
-            <a class="btn btn-outline" href="#treatments">Explore Treatments</a>
+            <a class="btn btn-primary" href="#booking" data-i18n="hero.ctaPrimary">Afspraak maken</a>
+            <a class="btn btn-outline" href="#treatments" data-i18n="hero.ctaSecondary">Bekijk behandelingen</a>
           </div>
           <ul class="trust-list">
             <li>
               <svg class="check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".15"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Gentle, pain-free approach
+              <span data-i18n="hero.trust1">Pijnloze, rustige aanpak</span>
             </li>
             <li>
               <svg class="check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".15"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Transparent pricing
+              <span data-i18n="hero.trust2">Transparante NZa-tarieven</span>
             </li>
             <li class="wide">
               <svg class="check" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="currentColor" opacity=".15"/><path d="M5 8.2l2 2 4-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Same-week appointments available
+              <span data-i18n="hero.trust3">Vaak dezelfde week nog terecht</span>
             </li>
           </ul>
         </div>
-       <div class="photo hero-photo hero-right" data-label="Relaxed, smiling patient in the sunlit clinic lounge" role="img" aria-label="A relaxed, smiling patient sitting comfortably in the sunlit Linden Grove Dental clinic lounge">
-       <img src="assets/hero.jpg" alt="A relaxed, smiling patient sitting comfortably in the sunlit Linden Grove Dental clinic lounge" />
-     </div>
-<div class="rating-pill">
+        <div class="photo hero-photo hero-right">
+          <img src="assets/hero.jpg" alt="Ontspannen patiënt in gesprek met de tandarts" />
+          <div class="rating-pill">
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
-            4.9 ★ Patient Rating
+            <span data-i18n="hero.rating">4.9 ★ Patiëntbeoordeling</span>
           </div>
         </div>
-      
+      </div>
     </div>
   </section>
 
@@ -302,74 +365,74 @@
   <section class="section bg-white" id="treatments" aria-labelledby="treatments-title">
     <div class="container treatments">
       <div class="section-head">
-        <h2 id="treatments-title" class="serif">Everything your smile<br />needs, under one roof.</h2>
-        <p>Whether you’re here for a routine polish or a full smile refresh, we take the time to explain your options and move at your pace.</p>
+        <h2 id="treatments-title" class="serif" data-i18n-html="treatments.title">Alles voor een gezonde<br />glimlach, onder één dak.</h2>
+        <p data-i18n="treatments.intro">Of je nu komt voor een reguliere controle of een complete opfrisbeurt: we nemen de tijd om je opties rustig uit te leggen en werken op jouw tempo.</p>
       </div>
       <div class="treatment-grid">
         <article class="card">
           <div class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
-          <h3>Routine Check-ups &amp; Cleanings</h3>
-          <p>The foundation of a healthy mouth. We check for early signs of trouble, clear away stubborn plaque, and leave your teeth feeling noticeably fresher.</p>
+          <h3 data-i18n="treatments.t1Title">Periodieke controle &amp; mondhygiëne</h3>
+          <p data-i18n="treatments.t1Body">De basis voor een gezonde mond. We signaleren problemen op tijd, verwijderen tandsteen en zorgen dat je gebit weer heerlijk fris aanvoelt.</p>
         </article>
         <article class="card">
           <div class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6M9 9l6 6M7 3l3 3M17 21l4-4"/></svg></div>
-          <h3>Teeth Whitening &amp; Cosmetic Care</h3>
-          <p>Subtle, natural-looking brightening and bonding that enhances your smile without making it look artificial.</p>
+          <h3 data-i18n="treatments.t2Title">Tanden bleken &amp; esthetiek</h3>
+          <p data-i18n="treatments.t2Body">Subtiele, natuurlijk ogende behandelingen die je glimlach laten stralen zonder dat het er kunstmatig uitziet.</p>
         </article>
         <article class="card">
           <div class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 8-7 9-4-1-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
-          <h3>Fillings, Crowns &amp; Repairs</h3>
-          <p>Chipped tooth or a nagging cavity? We use tooth-colored materials to restore strength and comfort so you can eat without thinking twice.</p>
+          <h3 data-i18n="treatments.t3Title">Vullingen, kronen &amp; herstel</h3>
+          <p data-i18n="treatments.t3Body">Een afgebroken tand of een vervelend gaatje? Met tandkleurige materialen herstellen we je gebit weer sterk en comfortabel.</p>
         </article>
         <article class="card">
           <div class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="4"/><path d="M9 12h6"/></svg></div>
-          <h3>Clear Aligners &amp; Orthodontics</h3>
-          <p>Straighten your teeth discreetly with custom-fitted aligners—no metal brackets, and far fewer clinic visits.</p>
+          <h3 data-i18n="treatments.t4Title">Onzichtbare beugels (Aligners)</h3>
+          <p data-i18n="treatments.t4Body">Zet je tanden subtiel recht met op maat gemaakte aligners—zonder metalen slotjes en met minder praktijkbezoeken.</p>
         </article>
         <article class="card">
           <div class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 21c-4-3-7-6-7-10a7 7 0 0 1 14 0c0 4-3 7-7 10z"/><path d="M12 8v5"/></svg></div>
-          <h3>Gum Care &amp; Preventive Health</h3>
-          <p>Healthy teeth need healthy gums. We treat sensitivity, bleeding, and early gum disease before they turn into bigger problems.</p>
+          <h3 data-i18n="treatments.t5Title">Tandvleesbehandeling &amp; preventie</h3>
+          <p data-i18n="treatments.t5Body">Gezonde tanden beginnen bij gezond tandvlees. We behandelen gevoeligheid, bloedend tandvlees en beginnende ontstekingen voordat ze erger worden.</p>
         </article>
         <article class="card">
           <div class="icon-bubble"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 8v8M8 12h8"/><circle cx="12" cy="12" r="9"/></svg></div>
-          <h3>Emergency Dental Care</h3>
-          <p>Sudden toothache or a broken tooth? We keep slots open every day to get you out of pain fast.</p>
+          <h3 data-i18n="treatments.t6Title">Spoedbehandeling</h3>
+          <p data-i18n="treatments.t6Body">Plotselinge kiespijn of een afgebroken tand? We houden elke dag plek vrij om je snel van de pijn af te helpen.</p>
         </article>
       </div>
     </div>
   </section>
 
   <!-- Section 3: Dentists -->
-  <section class="section bg-sage" aria-labelledby="team-title">
+  <section class="section bg-sage" id="team" aria-labelledby="team-title">
     <div class="container treatments">
       <div class="section-head">
-        <h2 id="team-title" class="serif">The faces behind your care.</h2>
-        <p>Going to the dentist is a lot easier when you actually like the people looking after you.</p>
+        <h2 id="team-title" class="serif" data-i18n="team.title">De gezichten achter jouw zorg.</h2>
+        <p data-i18n="team.intro">Naar de tandarts gaan is een stuk fijner als je je prettig voelt bij de mensen die je behandelen.</p>
       </div>
       <div class="dentists">
         <article class="dentist-card">
-          <div class="photo dentist-photo" role="img" aria-label="Portrait of Dr. Radhika smiling warmly in the clinic" data-label="Portrait of Dr. Radhika">
-            <img src="assets/Radhika.jpg" alt="Portrait of Dr. Radhika smiling warmly in the clinic" />
+          <div class="photo dentist-photo">
+            <img src="assets/Radhika.jpg" alt="Portret van tandarts Radhika" />
           </div>
           <div class="dentist-body">
             <div class="dentist-head">
               <h3 class="serif">Dr. Radhika</h3>
-              <span class="role">Lead Dentist &amp; Preventive Care</span>
+              <span class="role" data-i18n="team.radhikaRole">Tandarts &amp; Preventieve Zorg</span>
             </div>
-            <p>Radhika believes the best dental work is the kind you barely notice. Known for her calm voice and gentle hands, she specializes in preventive care and helping nervous patients feel genuinely relaxed in the chair. When she’s not in the clinic, you’ll find her experimenting with new coffee brews or out on a weekend trail.</p>
+            <p data-i18n="team.radhikaBio">Radhika gelooft dat de beste tandzorg de zorg is waar je nauwelijks iets van merkt. Ze staat bekend om haar kalme stem en zachte hand, en helpt vooral mensen met tandartsangst om zich echt te ontspannen in de stoel. Buiten de praktijk experimenteert ze graag met nieuwe koffiesoorten of maakt ze een lange wandeling.</p>
           </div>
         </article>
         <article class="dentist-card">
-          <div class="photo dentist-photo" role="img" aria-label="Portrait of Dr. Lin smiling warmly in the dental studio" data-label="Portrait of Dr. Lin">
-            <img src="assets/Lin.jpg" alt="Portrait of Dr. Lin smiling warmly in the dental studio" />
+          <div class="photo dentist-photo">
+            <img src="assets/Lin.jpg" alt="Portret van tandarts Lin" />
           </div>
           <div class="dentist-body">
             <div class="dentist-head">
               <h3 class="serif">Dr. Lin</h3>
-              <span class="role">Restorative &amp; Cosmetic Dentist</span>
+              <span class="role" data-i18n="team.linRole">Tandarts Restauratieve &amp; Esthetische Zorg</span>
             </div>
-            <p>Lin has an eye for detail and a knack for making complex treatments feel simple. Whether it’s repairing a worn tooth or designing a natural smile makeover, Lin listens first and never pushes treatments you don’t need. Outside of work, Lin is usually sketching, cooking for friends, or chasing after a very energetic rescue dog.</p>
+            <p data-i18n="team.linBio">Lin heeft oog voor detail en maakt ingewikkelde behandelingen begrijpelijk. Of het nu gaat om het herstellen van een versleten tand of een natuurlijke make-over van je glimlach: Lin luistert eerst en adviseert nooit behandelingen die niet nodig zijn. In haar vrije tijd schetst ze graag, kookt ze voor vrienden of wandelt ze met haar energieke hond.</p>
           </div>
         </article>
       </div>
@@ -382,59 +445,59 @@
       <div class="booking-grid">
         <div class="booking-left">
           <div class="intro">
-            <h2 id="booking-title" class="serif">Ready for a better<br />dental visit?</h2>
-            <p>New patients are always welcome. Pick a time that works for you, and we’ll take care of the rest—no endless paperwork in the waiting room.</p>
+            <h2 id="booking-title" class="serif" data-i18n-html="booking.title">Klaar voor een fijner<br />bezoek aan de tandarts?</h2>
+            <p data-i18n="booking.intro">Nieuwe patiënten zijn van harte welkom. Kies een moment dat jou uitkomt en wij regelen de rest—geen stapels papierwerk in de wachtkamer.</p>
           </div>
           <ol class="steps">
             <li class="step">
               <span class="step-num">1</span>
               <div>
-                <h4>Tell us what you need</h4>
-                <p>Routine check-up, specific concern, or just a quick chat.</p>
+                <h4 data-i18n="booking.s1Title">Laat weten wat je nodig hebt</h4>
+                <p data-i18n="booking.s1Body">Een periodieke controle, een specifieke klacht of gewoon even kennismaken.</p>
               </div>
             </li>
             <li class="step">
               <span class="step-num">2</span>
               <div>
-                <h4>Choose your slot</h4>
-                <p>Morning, afternoon, or weekend availability.</p>
+                <h4 data-i18n="booking.s2Title">Kies jouw moment</h4>
+                <p data-i18n="booking.s2Body">Ochtend, middag of een afspraak op zaterdag.</p>
               </div>
             </li>
             <li class="step">
               <span class="step-num">3</span>
               <div>
-                <h4>Show up &amp; relax</h4>
-                <p>We’ll send a quick reminder and handle your registration online.</p>
+                <h4 data-i18n="booking.s3Title">Kom langs &amp; ontspan</h4>
+                <p data-i18n="booking.s3Body">We sturen je een herinnering en regelen je inschrijving eenvoudig online.</p>
               </div>
             </li>
           </ol>
         </div>
 
         <div class="booking-card">
-          <div class="tabs" role="tablist" aria-label="Patient status">
-            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="new">New Patient</button>
-            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="existing">Existing Patient</button>
+          <div class="tabs" role="tablist" aria-label="Patiëntstatus">
+            <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="new" data-i18n="booking.tabNew">Nieuwe patiënt</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-tab="existing" data-i18n="booking.tabExisting">Bestaande patiënt</button>
           </div>
 
           <form id="booking-form" novalidate>
             <div class="field-grid">
               <div class="field full">
-                <label for="name">Full Name</label>
-                <input id="name" name="name" type="text" placeholder="Maya Patel" autocomplete="name" required />
+                <label for="name" data-i18n="booking.labelName">Volledige naam</label>
+                <input id="name" name="name" type="text" placeholder="Sanne de Vries" autocomplete="name" required />
               </div>
               <div class="field">
-                <label for="email">Email Address</label>
-                <input id="email" name="email" type="email" placeholder="maya@example.com" autocomplete="email" required />
+                <label for="email" data-i18n="booking.labelEmail">E-mailadres</label>
+                <input id="email" name="email" type="email" placeholder="sanne@voorbeeld.nl" autocomplete="email" required />
               </div>
               <div class="field">
-                <label for="phone">Phone Number</label>
-                <input id="phone" name="phone" type="tel" placeholder="(503) 555-0142" autocomplete="tel" required />
+                <label for="phone" data-i18n="booking.labelPhone">Telefoonnummer</label>
+                <input id="phone" name="phone" type="tel" placeholder="06 1234 5678" autocomplete="tel" required />
               </div>
             </div>
             <div class="form-foot">
-              <button type="submit" class="btn btn-primary" id="submit-btn">Request My Appointment</button>
+              <button type="submit" class="btn btn-primary" id="submit-btn" data-i18n="booking.submit">Afspraak aanvragen</button>
               <p class="status" id="status" role="status" aria-live="polite"></p>
-              <p class="note">We’ll confirm your slot within 2 hours during clinic hours. No cancellation fees with 24 hours’ notice.</p>
+              <p class="note" data-i18n="booking.note">We bevestigen je afspraak binnen 2 uur tijdens openingstijden. Kosteloos annuleren tot 24 uur van tevoren.</p>
             </div>
           </form>
         </div>
@@ -443,44 +506,44 @@
   </section>
 
   <!-- Section 5: Reviews -->
-  <section class="section bg-white" aria-labelledby="reviews-title">
+  <section class="section bg-white" id="reviews" aria-labelledby="reviews-title">
     <div class="container treatments">
       <div class="section-head">
-        <h2 id="reviews-title" class="serif">Don’t just take our word for it.</h2>
-        <p>Real stories from people who used to dread the dentist.</p>
+        <h2 id="reviews-title" class="serif" data-i18n="reviews.title">Hoor het van onze patiënten.</h2>
+        <p data-i18n="reviews.intro">Echte verhalen van mensen die vroeger tegen de tandarts opzagen.</p>
       </div>
       <div class="reviews-grid">
         <article class="review">
-          <div class="stars" aria-label="5 out of 5 stars">
+          <div class="stars" aria-label="5 van 5 sterren">
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
           </div>
-          <blockquote>“I avoided the dentist for four years out of pure anxiety. Dr. Radhika didn’t lecture me once—she just walked me through everything step by step. Honestly the most relaxed I’ve ever felt at a clinic.”</blockquote>
+          <blockquote data-i18n="reviews.r1">“Ik heb de tandarts vier jaar vermeden uit pure angst. Dr. Radhika gaf me geen enkel verwijt—ze legde alles rustig stap voor stap uit. Echt de meest ontspannen behandeling die ik ooit heb gehad.”</blockquote>
           <footer>— Priya M.</footer>
         </article>
         <article class="review">
-          <div class="stars" aria-label="5 out of 5 stars">
+          <div class="stars" aria-label="5 van 5 sterren">
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
           </div>
-          <blockquote>“Super transparent about costs from the start. Dr. Lin fixed a chipped front tooth in one visit and I genuinely can’t tell where the repair is. Worth every penny.”</blockquote>
+          <blockquote data-i18n="reviews.r2">“Vanaf het begin super transparant over de kosten. Dr. Lin heeft mijn afgebroken voortand in één bezoek hersteld en ik zie zelf niet eens meer waar de reparatie zit.”</blockquote>
           <footer>— Daniel K.</footer>
         </article>
         <article class="review">
-          <div class="stars" aria-label="5 out of 5 stars">
+          <div class="stars" aria-label="5 van 5 sterren">
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
             <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></svg>
           </div>
-          <blockquote>“Booking online took two minutes, they saw me right on time, and the cleaning was completely painless. Easily the best dental experience I’ve had.”</blockquote>
+          <blockquote data-i18n="reviews.r3">“Online boeken duurde twee minuten, ik was direct aan de beurt en de gebitsreiniging was volledig pijnloos. Zonder twijfel mijn beste tandartservaring.”</blockquote>
           <footer>— Sarah T.</footer>
         </article>
       </div>
@@ -488,47 +551,310 @@
   </section>
 
   <!-- Section 6: FAQ -->
-  <section class="section bg-cream faq-section" aria-labelledby="faq-title">
+  <section class="section bg-cream faq-section" id="faq" aria-labelledby="faq-title">
     <div class="faq">
       <div class="section-head">
-        <h2 id="faq-title" class="serif">Good questions, straight answers.</h2>
+        <h2 id="faq-title" class="serif" data-i18n="faq.title">Goede vragen, eerlijke antwoorden.</h2>
       </div>
       <div class="faq-list">
         <details open>
-          <summary>I haven’t been to a dentist in years. Will it be awkward?
+          <summary><span data-i18n="faq.q1">Ik ben al jaren niet naar de tandarts geweest. Is dat ongemakkelijk?</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
-          <p>Not at all. Life gets busy, and we see patients in your exact shoes every week. We’re here to help you move forward, never to make you feel guilty about the past.</p>
+          <p data-i18n="faq.a1">Helemaal niet. Het leven is druk en we zien elke week mensen in precies dezelfde situatie. We zijn er om je vooruit te helpen, nooit om je een schuldgevoel te geven.</p>
         </details>
         <details>
-          <summary>Do you accept dental insurance or offer payment plans?
+          <summary><span data-i18n="faq.q2">Worden behandelingen vergoed door mijn zorgverzekering?</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
-          <p>Yes. Our team will walk you through your coverage and any payment options before treatment begins, so pricing is never a surprise.</p>
+          <p data-i18n="faq.a2">In Nederland hanteren we de landelijke, vaste NZa-tarieven. Voor kinderen tot 18 jaar wordt vrijwel alles vergoed vanuit de basisverzekering. Voor volwassenen hangt de vergoeding af van je aanvullende tandartsverzekering—we geven je vooraf altijd een duidelijke kostenbegroting.</p>
         </details>
         <details>
-          <summary>What happens during my first appointment?
+          <summary><span data-i18n="faq.q3">Wat gebeurt er tijdens mijn eerste afspraak?</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
-          <p>We start with a relaxed conversation about your goals and history, followed by a gentle check-up. We explain what we find and offer options, and you decide the pace.</p>
+          <p data-i18n="faq.a3">We beginnen met een rustig gesprek over jouw wensen en eventuele klachten. Daarna doen we een uitgebreide controle, maken we indien nodig foto's en reinigen we je gebit voorzichtig. Je gaat naar huis met een helder overzicht en nul druk.</p>
         </details>
         <details>
-          <summary>What if I have a dental emergency?
+          <summary><span data-i18n="faq.q4">Wat moet ik doen bij spoed?</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
-          <p>Call the clinic as soon as possible. We keep emergency slots open every day so we can get you out of pain quickly.</p>
+          <p data-i18n="faq.a4">Bel ons direct. We houden elke dag spoedplekken vrij voor hevige kiespijn, zwellingen of een afgebroken tand, zodat je niet hoeft rond te lopen met pijn.</p>
         </details>
         <details>
-          <summary>Are the treatments painful?
+          <summary><span data-i18n="faq.q5">Zijn de behandelingen pijnlijk?</span>
             <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
-          <p>We take a gentle, pain-free approach and use numbing and comfort techniques, so you stay relaxed throughout. Tell us about any concerns and we’ll adjust accordingly.</p>
+          <p data-i18n="faq.a5">We gebruiken moderne verdovingstechnieken en nemen alle tijd zodat jij je comfortabel blijft voelen. Heb je tijdens de behandeling even een pauze nodig? Steek gewoon je hand op, dan stoppen we direct.</p>
         </details>
       </div>
     </div>
   </section>
 
+  <!-- Section 7: Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-brand">Linden Grove Dental</div>
+          <p style="font-size: 14px; line-height: 22px;" data-i18n="footer.tagline">Moderne, zachte tandzorg voor een gezonde glimlach en een ontspannen bezoek.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.linksTitle">Snelle links</h4>
+          <ul>
+            <li><a href="#treatments" data-i18n="nav.treatments">Behandelingen</a></li>
+            <li><a href="#team" data-i18n="nav.team">Over ons</a></li>
+            <li><a href="#booking" data-i18n="nav.cta">Afspraak maken</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">Veelgestelde vragen</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.contactTitle">Contact</h4>
+          <ul>
+            <li>[Straatnaam 12, 1234 AB Plaatsnaam]</li>
+            <li>+31 (0)36 123 4567</li>
+            <li>info@praktijknaam.nl</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footer.hoursTitle">Openingstijden</h4>
+          <ul>
+            <li data-i18n="footer.hoursWeek">Ma – Vr: 08:30 – 18:30</li>
+            <li data-i18n="footer.hoursSat">Zaterdag: 09:00 – 14:00</li>
+            <li data-i18n="footer.hoursSun">Zondag: Gesloten</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n="footer.copy">© 2027 Linden Grove Dental. Alle rechten voorbehouden.</span>
+        <div class="footer-legal">
+          <a href="#" data-i18n="footer.privacy">Privacyverklaring</a>
+          <a href="#" data-i18n="footer.complaints">Klachtenregeling</a>
+          <a href="#" data-i18n="footer.big">BIG-register</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
   <script>
+    const TRANSLATIONS = {
+      nl: {
+        metaTitle: "Linden Grove Dental | Tandzorg waar je je echt op je gemak voelt",
+        "nav.treatments": "Behandelingen",
+        "nav.team": "Over ons",
+        "nav.reviews": "Ervaringen",
+        "nav.faq": "Veelgestelde vragen",
+        "nav.cta": "Afspraak maken",
+        "hero.title": "Tandzorg waar je je<br />echt op je gemak voelt.",
+        "hero.sub": "Geen gehaaste afspraken, geen ingewikkeld vakjargon en geen oordeel—ook niet als je laatste controle al een paar jaar geleden is. Gewoon zachte, moderne tandheelkunde voor een gezonde glimlach, je hele leven lang.",
+        "hero.ctaPrimary": "Afspraak maken",
+        "hero.ctaSecondary": "Bekijk behandelingen",
+        "hero.trust1": "Pijnloze, rustige aanpak",
+        "hero.trust2": "Transparante NZa-tarieven",
+        "hero.trust3": "Vaak dezelfde week nog terecht",
+        "hero.rating": "4.9 ★ Patiëntbeoordeling",
+        "treatments.title": "Alles voor een gezonde<br />glimlach, onder één dak.",
+        "treatments.intro": "Of je nu komt voor een reguliere controle of een complete opfrisbeurt: we nemen de tijd om je opties rustig uit te leggen en werken op jouw tempo.",
+        "treatments.t1Title": "Periodieke controle & mondhygiëne",
+        "treatments.t1Body": "De basis voor een gezonde mond. We signaleren problemen op tijd, verwijderen tandsteen en zorgen dat je gebit weer heerlijk fris aanvoelt.",
+        "treatments.t2Title": "Tanden bleken & esthetiek",
+        "treatments.t2Body": "Subtiele, natuurlijk ogende behandelingen die je glimlach laten stralen zonder dat het er kunstmatig uitziet.",
+        "treatments.t3Title": "Vullingen, kronen & herstel",
+        "treatments.t3Body": "Een afgebroken tand of een vervelend gaatje? Met tandkleurige materialen herstellen we je gebit weer sterk en comfortabel.",
+        "treatments.t4Title": "Onzichtbare beugels (Aligners)",
+        "treatments.t4Body": "Zet je tanden subtiel recht met op maat gemaakte aligners—zonder metalen slotjes en met minder praktijkbezoeken.",
+        "treatments.t5Title": "Tandvleesbehandeling & preventie",
+        "treatments.t5Body": "Gezonde tanden beginnen bij gezond tandvlees. We behandelen gevoeligheid, bloedend tandvlees en beginnende ontstekingen voordat ze erger worden.",
+        "treatments.t6Title": "Spoedbehandeling",
+        "treatments.t6Body": "Plotselinge kiespijn of een afgebroken tand? We houden elke dag plek vrij om je snel van de pijn af te helpen.",
+        "team.title": "De gezichten achter jouw zorg.",
+        "team.intro": "Naar de tandarts gaan is een stuk fijner als je je prettig voelt bij de mensen die je behandelen.",
+        "team.radhikaRole": "Tandarts & Preventieve Zorg",
+        "team.radhikaBio": "Radhika gelooft dat de beste tandzorg de zorg is waar je nauwelijks iets van merkt. Ze staat bekend om haar kalme stem en zachte hand, en helpt vooral mensen met tandartsangst om zich echt te ontspannen in de stoel. Buiten de praktijk experimenteert ze graag met nieuwe koffiesoorten of maakt ze een lange wandeling.",
+        "team.linRole": "Tandarts Restauratieve & Esthetische Zorg",
+        "team.linBio": "Lin heeft oog voor detail en maakt ingewikkelde behandelingen begrijpelijk. Of het nu gaat om het herstellen van een versleten tand of een natuurlijke make-over van je glimlach: Lin luistert eerst en adviseert nooit behandelingen die niet nodig zijn. In haar vrije tijd schetst ze graag, kookt ze voor vrienden of wandelt ze met haar energieke hond.",
+        "booking.title": "Klaar voor een fijner<br />bezoek aan de tandarts?",
+        "booking.intro": "Nieuwe patiënten zijn van harte welkom. Kies een moment dat jou uitkomt en wij regelen de rest—geen stapels papierwerk in de wachtkamer.",
+        "booking.s1Title": "Laat weten wat je nodig hebt",
+        "booking.s1Body": "Een periodieke controle, een specifieke klacht of gewoon even kennismaken.",
+        "booking.s2Title": "Kies jouw moment",
+        "booking.s2Body": "Ochtend, middag of een afspraak op zaterdag.",
+        "booking.s3Title": "Kom langs & ontspan",
+        "booking.s3Body": "We sturen je een herinnering en regelen je inschrijving eenvoudig online.",
+        "booking.tabNew": "Nieuwe patiënt",
+        "booking.tabExisting": "Bestaande patiënt",
+        "booking.labelName": "Volledige naam",
+        "booking.labelEmail": "E-mailadres",
+        "booking.labelPhone": "Telefoonnummer",
+        "booking.placeholderName": "Sanne de Vries",
+        "booking.placeholderEmail": "sanne@voorbeeld.nl",
+        "booking.placeholderPhone": "06 1234 5678",
+        "booking.submit": "Afspraak aanvragen",
+        "booking.sending": "Verzenden…",
+        "booking.note": "We bevestigen je afspraak binnen 2 uur tijdens openingstijden. Kosteloos annuleren tot 24 uur van tevoren.",
+        "booking.errRequired": "Vul je naam, e-mailadres en telefoonnummer in.",
+        "booking.ok": "Bedankt! We hebben je aanvraag ontvangen en bevestigen je afspraak zo snel mogelijk.",
+        "booking.err": "Er ging helaas iets mis. Probeer het opnieuw of bel de praktijk.",
+        "reviews.title": "Hoor het van onze patiënten.",
+        "reviews.intro": "Echte verhalen van mensen die vroeger tegen de tandarts opzagen.",
+        "reviews.r1": "“Ik heb de tandarts vier jaar vermeden uit pure angst. Dr. Radhika gaf me geen enkel verwijt—ze legde alles rustig stap voor stap uit. Echt de meest ontspannen behandeling die ik ooit heb gehad.”",
+        "reviews.r2": "“Vanaf het begin super transparant over de kosten. Dr. Lin heeft mijn afgebroken voortand in één bezoek hersteld en ik zie zelf niet eens meer waar de reparatie zit.”",
+        "reviews.r3": "“Online boeken duurde twee minuten, ik was direct aan de beurt en de gebitsreiniging was volledig pijnloos. Zonder twijfel mijn beste tandartservaring.”",
+        "faq.title": "Goede vragen, eerlijke antwoorden.",
+        "faq.q1": "Ik ben al jaren niet naar de tandarts geweest. Is dat ongemakkelijk?",
+        "faq.a1": "Helemaal niet. Het leven is druk en we zien elke week mensen in precies dezelfde situatie. We zijn er om je vooruit te helpen, nooit om je een schuldgevoel te geven.",
+        "faq.q2": "Worden behandelingen vergoed door mijn zorgverzekering?",
+        "faq.a2": "In Nederland hanteren we de landelijke, vaste NZa-tarieven. Voor kinderen tot 18 jaar wordt vrijwel alles vergoed vanuit de basisverzekering. Voor volwassenen hangt de vergoeding af van je aanvullende tandartsverzekering—we geven je vooraf altijd een duidelijke kostenbegroting.",
+        "faq.q3": "Wat gebeurt er tijdens mijn eerste afspraak?",
+        "faq.a3": "We beginnen met een rustig gesprek over jouw wensen en eventuele klachten. Daarna doen we een uitgebreide controle, maken we indien nodig foto's en reinigen we je gebit voorzichtig. Je gaat naar huis met een helder overzicht en nul druk.",
+        "faq.q4": "Wat moet ik doen bij spoed?",
+        "faq.a4": "Bel ons direct. We houden elke dag spoedplekken vrij voor hevige kiespijn, zwellingen of een afgebroken tand, zodat je niet hoeft rond te lopen met pijn.",
+        "faq.q5": "Zijn de behandelingen pijnlijk?",
+        "faq.a5": "We gebruiken moderne verdovingstechnieken en nemen alle tijd zodat jij je comfortabel blijft voelen. Heb je tijdens de behandeling even een pauze nodig? Steek gewoon je hand op, dan stoppen we direct.",
+        "footer.tagline": "Moderne, zachte tandzorg voor een gezonde glimlach en een ontspannen bezoek.",
+        "footer.linksTitle": "Snelle links",
+        "footer.contactTitle": "Contact",
+        "footer.hoursTitle": "Openingstijden",
+        "footer.hoursWeek": "Ma – Vr: 08:30 – 18:30",
+        "footer.hoursSat": "Zaterdag: 09:00 – 14:00",
+        "footer.hoursSun": "Zondag: Gesloten",
+        "footer.copy": "© 2027 Linden Grove Dental. Alle rechten voorbehouden.",
+        "footer.privacy": "Privacyverklaring",
+        "footer.complaints": "Klachtenregeling",
+        "footer.big": "BIG-register"
+      },
+      en: {
+        metaTitle: "Linden Grove Dental | Dental care that actually feels good",
+        "nav.treatments": "Treatments",
+        "nav.team": "Meet the Team",
+        "nav.reviews": "Reviews",
+        "nav.faq": "FAQs",
+        "nav.cta": "Book Your Visit",
+        "hero.title": "Dental care that<br />actually feels good.",
+        "hero.sub": "No rushed appointments, no confusing jargon, and no judgment—even if it’s been a few years since your last check-up. Just gentle, modern dentistry designed to keep your smile healthy for life.",
+        "hero.ctaPrimary": "Book Your Visit",
+        "hero.ctaSecondary": "Explore Treatments",
+        "hero.trust1": "Gentle, pain-free approach",
+        "hero.trust2": "Transparent Dutch NZa rates",
+        "hero.trust3": "Same-week appointments available",
+        "hero.rating": "4.9 ★ Patient Rating",
+        "treatments.title": "Everything your smile<br />needs, under one roof.",
+        "treatments.intro": "Whether you’re here for a routine polish or a full smile refresh, we take the time to explain your options and move at your pace.",
+        "treatments.t1Title": "Routine Check-ups & Cleanings",
+        "treatments.t1Body": "The foundation of a healthy mouth. We check for early signs of trouble, clear away stubborn plaque, and leave your teeth feeling noticeably fresher.",
+        "treatments.t2Title": "Teeth Whitening & Cosmetic Care",
+        "treatments.t2Body": "Subtle, natural-looking brightening and bonding that enhances your smile without making it look artificial.",
+        "treatments.t3Title": "Fillings, Crowns & Repairs",
+        "treatments.t3Body": "Chipped tooth or a nagging cavity? We use tooth-colored materials to restore strength and comfort so you can eat without thinking twice.",
+        "treatments.t4Title": "Clear Aligners & Orthodontics",
+        "treatments.t4Body": "Straighten your teeth discreetly with custom-fitted aligners—no metal brackets, and far fewer clinic visits.",
+        "treatments.t5Title": "Gum Care & Preventive Health",
+        "treatments.t5Body": "Healthy teeth need healthy gums. We treat sensitivity, bleeding, and early gum disease before they turn into bigger problems.",
+        "treatments.t6Title": "Emergency Dental Care",
+        "treatments.t6Body": "Sudden toothache or a broken tooth? We keep slots open every day to get you out of pain fast.",
+        "team.title": "The faces behind your care.",
+        "team.intro": "Going to the dentist is a lot easier when you actually like the people looking after you.",
+        "team.radhikaRole": "Lead Dentist & Preventive Care",
+        "team.radhikaBio": "Radhika believes the best dental work is the kind you barely notice. Known for her calm voice and gentle hands, she specializes in preventive care and helping nervous patients feel genuinely relaxed in the chair. When she’s not in the clinic, you’ll find her experimenting with new coffee brews or out on a weekend trail.",
+        "team.linRole": "Restorative & Cosmetic Dentist",
+        "team.linBio": "Lin has an eye for detail and a knack for making complex treatments feel simple. Whether it’s repairing a worn tooth or designing a natural smile makeover, Lin listens first and never pushes treatments you don’t need. Outside of work, Lin is usually sketching, cooking for friends, or chasing after a very energetic rescue dog.",
+        "booking.title": "Ready for a better<br />dental visit?",
+        "booking.intro": "New patients are always welcome. Pick a time that works for you, and we’ll take care of the rest—no endless paperwork in the waiting room.",
+        "booking.s1Title": "Tell us what you need",
+        "booking.s1Body": "Routine check-up, specific concern, or just a quick chat.",
+        "booking.s2Title": "Choose your slot",
+        "booking.s2Body": "Morning, afternoon, or Saturday availability.",
+        "booking.s3Title": "Show up & relax",
+        "booking.s3Body": "We’ll send a quick reminder and handle your registration online.",
+        "booking.tabNew": "New Patient",
+        "booking.tabExisting": "Existing Patient",
+        "booking.labelName": "Full Name",
+        "booking.labelEmail": "Email Address",
+        "booking.labelPhone": "Phone Number",
+        "booking.placeholderName": "Maya Patel",
+        "booking.placeholderEmail": "maya@example.com",
+        "booking.placeholderPhone": "+31 6 1234 5678",
+        "booking.submit": "Request My Appointment",
+        "booking.sending": "Sending…",
+        "booking.note": "We’ll confirm your slot within 2 hours during clinic hours. No cancellation fees with 24 hours’ notice.",
+        "booking.errRequired": "Please fill in your name, email and phone number.",
+        "booking.ok": "Thanks! We’ve received your request and will confirm your slot shortly.",
+        "booking.err": "Sorry, something went wrong. Please try again or call the clinic.",
+        "reviews.title": "Don’t just take our word for it.",
+        "reviews.intro": "Real stories from people who used to dread the dentist.",
+        "reviews.r1": "“I avoided the dentist for four years out of pure anxiety. Dr. Radhika didn’t lecture me once—she just walked me through everything step by step. Honestly the most relaxed I’ve ever felt at a clinic.”",
+        "reviews.r2": "“Super transparent about costs from the start. Dr. Lin fixed a chipped front tooth in one visit and I genuinely can’t tell where the repair is. Worth every penny.”",
+        "reviews.r3": "“Booking online took two minutes, they saw me right on time, and the cleaning was completely painless. Easily the best dental experience I’ve had.”",
+        "faq.title": "Good questions, straight answers.",
+        "faq.q1": "I haven’t been to a dentist in years. Will it be awkward?",
+        "faq.a1": "Not at all. Life gets busy, and we see patients in your exact shoes every week. We’re here to help you move forward, never to make you feel guilty about the past.",
+        "faq.q2": "Do you accept Dutch dental insurance?",
+        "faq.a2": "Yes. We follow the official Dutch national dental rates (NZa). Care for children under 18 is covered by basic Dutch health insurance (basisverzekering), while adult coverage depends on your supplementary dental plan (aanvullende verzekering). We always share a clear cost estimate upfront.",
+        "faq.q3": "What happens during my first appointment?",
+        "faq.a3": "We start with a relaxed conversation about your goals and history, followed by a gentle check-up. We explain what we find and offer options, and you decide the pace.",
+        "faq.q4": "What if I have a dental emergency?",
+        "faq.a4": "Call the clinic as soon as possible. We keep emergency slots open every day so we can get you out of pain quickly.",
+        "faq.q5": "Are the treatments painful?",
+        "faq.a5": "We take a gentle, pain-free approach and use modern numbing and comfort techniques, so you stay relaxed throughout. Tell us about any concerns and we’ll adjust accordingly.",
+        "footer.tagline": "Modern, gentle dental care for healthy smiles and stress-free visits.",
+        "footer.linksTitle": "Quick Links",
+        "footer.contactTitle": "Contact",
+        "footer.hoursTitle": "Clinic Hours",
+        "footer.hoursWeek": "Mon – Fri: 08:30 – 18:30",
+        "footer.hoursSat": "Saturday: 09:00 – 14:00",
+        "footer.hoursSun": "Sunday: Closed",
+        "footer.copy": "© 2027 Linden Grove Dental. All rights reserved.",
+        "footer.privacy": "Privacy Policy",
+        "footer.complaints": "Complaints Procedure",
+        "footer.big": "BIG Register"
+      }
+    };
+
+    let currentLang = "nl";
+
+    function applyLanguage(lang) {
+      if (!TRANSLATIONS[lang]) lang = "nl";
+      currentLang = lang;
+      const dict = TRANSLATIONS[lang];
+
+      document.documentElement.lang = lang;
+      document.title = dict.metaTitle;
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+        const key = el.getAttribute("data-i18n-html");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+
+      // Update form placeholders
+      document.getElementById("name").placeholder = dict["booking.placeholderName"];
+      document.getElementById("email").placeholder = dict["booking.placeholderEmail"];
+      document.getElementById("phone").placeholder = dict["booking.placeholderPhone"];
+
+      // Update toggle buttons
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        const isActive = btn.dataset.lang === lang;
+        btn.classList.toggle("active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+      });
+
+      try { localStorage.setItem("clinic_lang", lang); } catch (e) {}
+    }
+
+    // Initialize language: URL ?lang=en/nl -> localStorage -> default "nl"
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    let savedLang = null;
+    try { savedLang = localStorage.getItem("clinic_lang"); } catch (e) {}
+    applyLanguage(urlLang || savedLang || "nl");
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
     // Apps Script web app URL (deployed as: Execute as Me, Who has access: Anyone)
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwICmeUzQ3VaUTFPUFjWjxe1rIpB96h4k9IigzmTLGF6mqLJP0m8gdVoJC91uJf7P0o/exec";
 
@@ -554,35 +880,38 @@
     }
 
     function showSuccess() {
-      setStatus("Thanks! We’ve received your request and will confirm your slot shortly.", "ok");
+      const dict = TRANSLATIONS[currentLang];
+      setStatus(dict["booking.ok"], "ok");
       form.reset();
       submitBtn.disabled = false;
-      submitBtn.textContent = "Request My Appointment";
+      submitBtn.textContent = dict["booking.submit"];
     }
 
     function showError() {
-      setStatus("Sorry, something went wrong. Please try again or call the clinic.", "err");
+      const dict = TRANSLATIONS[currentLang];
+      setStatus(dict["booking.err"], "err");
       submitBtn.disabled = false;
-      submitBtn.textContent = "Request My Appointment";
+      submitBtn.textContent = dict["booking.submit"];
     }
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
+      const dict = TRANSLATIONS[currentLang];
 
       const name = form.name.value.trim();
       const email = form.email.value.trim();
       const phone = form.phone.value.trim();
 
       if (!name || !email || !phone) {
-        setStatus("Please fill in your name, email and phone number.", "err");
+        setStatus(dict["booking.errRequired"], "err");
         return;
       }
 
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending…";
+      submitBtn.textContent = dict["booking.sending"];
       setStatus("", "");
 
-      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone });
+      const url = SCRIPT_URL + "?" + new URLSearchParams({ name, email, phone, lang: currentLang });
 
       fetch(url, { method: "GET", mode: "no-cors" })
         .then(() => showSuccess())
